@@ -10,7 +10,7 @@ GitHub repository: https://github.com/movestore/ctmm_variogram
 
 ## Description
 Calculates and plots variograms of movement tracks to visualize
-autocorrelation structure before fitting a continuous-time movement model
+autocorrelation structure. Recommended before fitting a continuous-time movement model
 (CTMM).
 
 ## Documentation
@@ -23,9 +23,14 @@ vice versa.
 Generating and investigating a variogram is an initial step when fitting
 a continuous-time movement model, as it helps identify whether
 tracking data exhibit range resident behavior as well as plausible model
-structures to use when fitting a CTMM to the data.
+structures to use when fitting a CTMM to the data. Individuals that e.g. do not 
+show range resident behavior can be dropped and would not be passed on to the next Apps.
 
-The App uses `ctmm::variogram()` to calculate one variogram per selected
+Find in this [cheat-sheet][ctmm_cheat_sheet.pdf] several examples of variograms of different types of
+movement tracks and their interpretation, specially focusing on the calculation of
+home ranges (AKDEs).
+
+The App calculates one variogram per selected
 animal and displays them in a grid. It can also be toggled to show a single
 population variogram, which averages the variograms of all the selected animals.
 
@@ -44,18 +49,13 @@ the variograms.
 This App was developed for any taxonomic group.
 
 #### Required data properties
-The App should work for any location data in ctmm format.
-
-Variograms are easiest to interpret when computed from regularly sampled data.
-Variograms for irregularly sampled data may appear noisy. Similarly, for the
-population variogram, animals should have similar sampling schedules and
-movement behavior.
+The App works for any location data.
 
 ### Input type
-`ctmm::telemetry.list`
+`ctmm::tlmtry.lst`
 
 ### Output type
-`ctmm::telemetry.list`
+`ctmm::tlmtry.lst`
 
 ### Artefacts
 None
