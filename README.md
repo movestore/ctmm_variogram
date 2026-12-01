@@ -26,7 +26,7 @@ tracking data exhibit range resident behavior as well as plausible model
 structures to use when fitting a CTMM to the data. Individuals that e.g. do not 
 show range resident behavior can be dropped and would not be passed on to the next Apps.
 
-Find in this [cheat-sheet][ctmm_cheat_sheet.pdf] several examples of variograms of different types of
+Find in this [cheat-sheet](ctmm_cheat_sheet.pdf) several examples of variograms of different types of
 movement tracks and their interpretation, specially focusing on the calculation of
 home ranges (AKDEs).
 
