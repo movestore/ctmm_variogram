@@ -9,9 +9,9 @@ GitHub repository: https://github.com/movestore/ctmm_variogram
 </p>
 
 ## Description
-Calculates and plots variograms of movement tracks to visualize
-autocorrelation structure. Recommended before fitting a continuous-time movement model
-(CTMM).
+Calculates and plots variograms of movement tracks to visualize autocorrelation
+structure. Exploring autocorrelation structures with this app is highly
+recommended before fitting a continuous-time movement model (CTMM).
 
 ## Documentation
 A variogram visualizes the autocorrelation structure present in a movement
@@ -24,10 +24,12 @@ Generating and investigating a variogram is an initial step when fitting
 a continuous-time movement model, as it helps identify whether
 tracking data exhibit range resident behavior as well as plausible model
 structures to use when fitting a CTMM to the data. Individuals that e.g. do not 
-show range resident behavior can be dropped and would not be passed on to the next Apps.
+show range resident behavior can be dropped, preventing them from being passed
+to subsequent Apps.
 
-Find in this [cheat-sheet](ctmm_cheat_sheet.pdf) several examples of variograms of different types of
-movement tracks and their interpretation, specially focusing on the calculation of
+For help interpreting variograms, the [CTMM cheat-sheet](ctmm_cheat_sheet.pdf)
+shows several examples of variograms for different types of movement tracks
+along with their interpretation, focusing in particular on the calculation of
 home ranges (AKDEs).
 
 The App calculates one variogram per selected
@@ -111,6 +113,13 @@ plots. For large data sets (long tracks with frequent locations) this first
 calculation can take a while.
 Drawing the plots also takes longer the more time lags are shown, so the plots
 redraw faster when zoomed in on shorter time lags.
+
+**Legibility:** Sampling gaps or changes in sampling schedules can make
+variograms appear noisy (this noise can also carry over into the population
+variogram). These artifacts don't imply that the variogram was calculated
+incorrectly or that a CTMM cannot be fit to the data. The overall shape of the
+variogram is still useful in evaluating the presence of range-residence
+behavior.
 
 ### Technical details
 Variograms are calculated with [`ctmm::variogram()`][2] separately for each
