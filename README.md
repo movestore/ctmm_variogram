@@ -9,9 +9,9 @@ GitHub repository: https://github.com/movestore/ctmm_variogram
 </p>
 
 ## Description
-Calculates and plots variograms of movement tracks to visualize
-autocorrelation structure before fitting a continuous-time movement model
-(CTMM).
+Calculates and plots variograms of movement tracks to visualize autocorrelation
+structure. Exploring autocorrelation structures with this app is highly
+recommended before fitting a continuous-time movement model (CTMM).
 
 ## Documentation
 A variogram visualizes the autocorrelation structure present in a movement
@@ -23,9 +23,16 @@ vice versa.
 Generating and investigating a variogram is an initial step when fitting
 a continuous-time movement model, as it helps identify whether
 tracking data exhibit range resident behavior as well as plausible model
-structures to use when fitting a CTMM to the data.
+structures to use when fitting a CTMM to the data. Individuals that e.g. do not 
+show range resident behavior can be dropped, preventing them from being passed
+to subsequent Apps.
 
-The App uses `ctmm::variogram()` to calculate one variogram per selected
+For help interpreting variograms, the [CTMM cheat-sheet](ctmm_cheat_sheet.pdf)
+shows several examples of variograms for different types of movement tracks
+along with their interpretation, focusing in particular on the calculation of
+home ranges (AKDEs).
+
+The App calculates one variogram per selected
 animal and displays them in a grid. It can also be toggled to show a single
 population variogram, which averages the variograms of all the selected animals.
 
@@ -44,18 +51,13 @@ the variograms.
 This App was developed for any taxonomic group.
 
 #### Required data properties
-The App should work for any location data in ctmm format.
-
-Variograms are easiest to interpret when computed from regularly sampled data.
-Variograms for irregularly sampled data may appear noisy. Similarly, for the
-population variogram, animals should have similar sampling schedules and
-movement behavior.
+The App works for any location data.
 
 ### Input type
-`ctmm::telemetry.list`
+`ctmm::tlmtry.lst`
 
 ### Output type
-`ctmm::telemetry.list`
+`ctmm::tlmtry.lst`
 
 ### Artefacts
 None
@@ -111,6 +113,13 @@ plots. For large data sets (long tracks with frequent locations) this first
 calculation can take a while.
 Drawing the plots also takes longer the more time lags are shown, so the plots
 redraw faster when zoomed in on shorter time lags.
+
+**Legibility:** Sampling gaps or changes in sampling schedules can make
+variograms appear noisy (this noise can also carry over into the population
+variogram). These artifacts don't imply that the variogram was calculated
+incorrectly or that a CTMM cannot be fit to the data. The overall shape of the
+variogram is still useful in evaluating the presence of range-residence
+behavior.
 
 ### Technical details
 Variograms are calculated with [`ctmm::variogram()`][2] separately for each
