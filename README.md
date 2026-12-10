@@ -54,10 +54,10 @@ This App was developed for any taxonomic group.
 The App works for any location data.
 
 ### Input type
-`ctmm::tlmtry.lst`
+`ctmm-telemetry-list`
 
 ### Output type
-`ctmm::tlmtry.lst`
+`ctmm-telemetry-list`
 
 ### Artefacts
 None
